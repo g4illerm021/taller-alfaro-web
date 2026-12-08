@@ -12,18 +12,18 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(negocio.url),
   title: {
-    default: `${negocio.nombre} | Taller mecánico en San Salvador`,
+    default: `${negocio.nombre} | Taller mecánico en Apopa`,
     template: `%s | ${negocio.nombre}`,
   },
   description:
-    "Taller y Lubricentro Alfaro en San Salvador: cambio de aceite, reparación de escape y radiador, enderezado y pintura, y carwash. Cotiza por WhatsApp.",
+    "Taller y Lubricentro Alfaro en Apopa: cambio de aceite, reparación de escape y radiador, enderezado y pintura, y carwash. Cotiza por WhatsApp.",
   keywords: [
-    "taller mecánico San Salvador",
-    "lubricentro San Salvador",
-    "cambio de aceite San Salvador",
-    "reparación de escape San Salvador",
-    "enderezado y pintura San Salvador",
-    "carwash San Salvador",
+    "taller mecánico Apopa",
+    "lubricentro Apopa",
+    "cambio de aceite Apopa",
+    "reparación de escape Apopa",
+    "enderezado y pintura Apopa",
+    "carwash Apopa",
   ],
   authors: [{ name: negocio.nombre }],
   openGraph: {
@@ -31,15 +31,15 @@ export const metadata: Metadata = {
     locale: "es_SV",
     url: negocio.url,
     siteName: negocio.nombre,
-    title: `${negocio.nombre} | Taller mecánico en San Salvador`,
+    title: `${negocio.nombre} | Taller mecánico en Apopa`,
     description:
-      "Cambio de aceite, escape, enderezado y pintura, y carwash en San Salvador. Cotiza por WhatsApp.",
+      "Cambio de aceite, escape, enderezado y pintura, y carwash en Apopa. Cotiza por WhatsApp.",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${negocio.nombre} | Taller mecánico en San Salvador`,
+    title: `${negocio.nombre} | Taller mecánico en Apopa`,
     description:
-      "Cambio de aceite, escape, enderezado y pintura, y carwash en San Salvador.",
+      "Cambio de aceite, escape, enderezado y pintura, y carwash en Apopa.",
   },
   robots: {
     index: true,
@@ -69,9 +69,13 @@ function JsonLdNegocio() {
       addressLocality: negocio.direccion.ciudad,
       addressCountry: negocio.direccion.pais,
     },
-    openingHours: negocio.horarioCorto,
+    openingHours: negocio.horario.map((h) => h.schema),
     areaServed: negocio.areaServicio,
-    sameAs: [negocio.redes.facebook, negocio.redes.instagram].filter(Boolean),
+    sameAs: [
+      negocio.redes.tiktok,
+      negocio.redes.facebook,
+      negocio.redes.instagram,
+    ].filter(Boolean),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Servicios",

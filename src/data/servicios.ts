@@ -1,7 +1,7 @@
 /**
- * Los 4 servicios del taller.
- * Cada uno genera una página en /servicios/[slug]/ con su propia metadata SEO.
- * Los textos son de ejemplo; se reemplazan por los reales del taller (Fase 1).
+ * Los 4 servicios del taller + precios y políticas reales.
+ * Cada servicio genera una página en /servicios/[slug]/.
+ * Textos basados en el material real del taller (Fase 1).
  */
 export type Servicio = {
   slug: string;
@@ -10,10 +10,10 @@ export type Servicio = {
   descripcion: string;
   metaTitle: string;
   metaDescription: string;
-  icono: string; // nombre del icono Lucide (se usará después)
+  icono: string;
   incluye: string[];
-  precioFijo: boolean; // true solo para carwash
-  precioDesde?: string; // solo si precioFijo es true
+  precioFijo: boolean;
+  notaPrecio?: string;
 };
 
 export const servicios: Servicio[] = [
@@ -22,75 +22,95 @@ export const servicios: Servicio[] = [
     nombre: "Cambio de aceite y filtro",
     nombreCorto: "Aceite",
     descripcion:
-      "Cambio de aceite y filtro con productos de calidad para prolongar la vida de tu motor.",
+      "Cambio de aceite con mano de obra gratis si compras el aceite en nuestro local. Si traes tu propio aceite, la mano de obra cuesta $10.",
     metaTitle: "Cambio de aceite en San Salvador | Taller Alfaro",
     metaDescription:
-      "Cambio de aceite y filtro en San Salvador. Productos de calidad y servicio rápido. Cotiza por WhatsApp en Taller y Lubricentro Alfaro.",
+      "Cambio de aceite en San Salvador. Mano de obra gratis si compras el aceite aquí. Si traes tu aceite, $10 de mano de obra. Cotiza por WhatsApp.",
     icono: "Droplet",
     incluye: [
-      "Aceite de motor de calidad",
-      "Filtro de aceite nuevo",
-      "Revisión de niveles",
-      "Recomendación de próximo cambio",
+      "Mano de obra gratis si compras el aceite en el local",
+      "Mano de obra de $10 si traes tu propio aceite",
+      "Atención de lunes a domingo",
     ],
     precioFijo: false,
+    notaPrecio: "Mano de obra: $0 (comprando el aceite aquí) · $10 (si traes tu aceite)",
   },
   {
     slug: "reparacion-de-escape",
     nombre: "Reparación de escape y radiador",
     nombreCorto: "Escape y radiador",
     descripcion:
-      "Reparación y mantenimiento de sistemas de escape y radiador para tu vehículo.",
-    metaTitle: "Reparación de escape en San Salvador | Taller Alfaro",
+      "Reparación de escapes y radiadores. El precio depende del daño, del tamaño del tubo necesario y del estado del radiador.",
+    metaTitle: "Reparación de escape y radiador en San Salvador | Taller Alfaro",
     metaDescription:
-      "Reparación de escape y radiador en San Salvador. Solucionamos fugas, ruidos y sobrecalentamiento. Cotiza por WhatsApp en Taller Alfaro.",
+      "Reparación de escape y radiador en San Salvador. Cotizamos según el daño. Escríbenos por WhatsApp en Taller y Lubricentro Alfaro.",
     icono: "Wrench",
     incluye: [
-      "Diagnóstico del sistema de escape",
-      "Reparación de fugas y ruidos",
-      "Mantenimiento de radiador",
-      "Revisión de mangueras y conexiones",
+      "Diagnóstico del escape o radiador",
+      "Reparación según el daño",
+      "Cambio de tubo si es necesario",
+      "Cotización por WhatsApp",
     ],
     precioFijo: false,
+    notaPrecio: "Precio variable según el daño. Cotiza por WhatsApp.",
   },
   {
     slug: "enderezado-y-pintura",
     nombre: "Enderezado y pintura",
     nombreCorto: "Enderezado y pintura",
     descripcion:
-      "Reparación de carrocería, enderezado y pintura para dejar tu vehículo como nuevo.",
+      "Atendemos por orden de llegada y trabajamos tu vehículo con dos personas a la vez. El precio depende del golpe y de la cantidad de pintura.",
     metaTitle: "Enderezado y pintura en San Salvador | Taller Alfaro",
     metaDescription:
-      "Enderezado y pintura en San Salvador. Reparamos golpes, abolladuras y pintura automotriz. Cotiza por WhatsApp en Taller Alfaro.",
+      "Enderezado y pintura en San Salvador. Trabajamos por orden de llegada con dos personas a la vez. Cotiza por WhatsApp en Taller Alfaro.",
     icono: "Paintbrush",
     incluye: [
-      "Evaluación del daño",
-      "Enderezado de carrocería",
-      "Pintura automotriz",
-      "Acabado de calidad",
+      "Atención por orden de llegada",
+      "Dos trabajadores por vehículo",
+      "Enderezado y pintura según el daño",
+      "Cotización por WhatsApp",
     ],
     precioFijo: false,
+    notaPrecio: "Precio variable según el golpe y la pintura. Cotiza por WhatsApp.",
   },
   {
     slug: "carwash",
-    nombre: "Carwash",
+    nombre: "Carwash (lavado y aspirado)",
     nombreCorto: "Carwash",
     descripcion:
-      "Lavado de vehículos con opciones de lavado básico, interior y encerado.",
+      "Lavado y aspirado para todo tipo de vehículo: sedán, camioneta, pick up, microbús y motocicleta. Desde $3.50.",
     metaTitle: "Carwash en San Salvador | Taller Alfaro",
     metaDescription:
-      "Carwash en San Salvador. Lavado básico, lavado interior y encerado. Precio fijo y servicio rápido en Taller y Lubricentro Alfaro.",
+      "Carwash en San Salvador. Lavado y aspirado desde $3.50. Sedán $4, camioneta $6, pick up $7, microbús $5, motocicleta $3.50.",
     icono: "Sparkles",
     incluye: [
-      "Lavado básico exterior",
-      "Lavado interior",
-      "Encerado",
-      "Aspirado",
+      "Lavado exterior",
+      "Aspirado interior",
+      "Atención de lunes a domingo",
     ],
     precioFijo: true,
-    precioDesde: "desde $5", // ⚠️ COMPLETAR con el precio real
+    notaPrecio: "Desde $3.50 según el tipo de vehículo",
   },
 ];
+
+/**
+ * Tabla de precios del carwash (lavado y aspirado).
+ */
+export const preciosCarwash = [
+  { vehiculo: "Sedán", precio: 4.0 },
+  { vehiculo: "Camioneta", precio: 6.0 },
+  { vehiculo: "Pick up", precio: 7.0 },
+  { vehiculo: "Microbús", precio: 5.0 },
+  { vehiculo: "Motocicleta", precio: 3.5 },
+] as const;
+
+/**
+ * Política de mano de obra del cambio de aceite.
+ */
+export const politicaAceite = {
+  manoDeObraSiCompraAceiteEnElLocal: 0,
+  manoDeObraSiTraeSuAceite: 10,
+} as const;
 
 /**
  * Devuelve un servicio por su slug, o undefined si no existe.

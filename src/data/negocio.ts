@@ -1,31 +1,43 @@
 /**
  * Fuente única de datos del negocio.
  * Header, footer, contacto y JSON-LD leen de aquí.
- * Cuando el taller confirme sus datos reales, solo se edita este archivo.
+ * Los campos con "PENDIENTE" se completan cuando el taller los confirme.
  */
 export const negocio = {
   nombre: "Taller y Lubricentro Alfaro",
-  url: "https://talleralfaro.com", // ⚠️ COMPLETAR cuando se registre el dominio
-  telefono: "+503 2222-2222", // ⚠️ COMPLETAR con el teléfono real
-  whatsapp: "50377777777", // ⚠️ COMPLETAR: sin +, sin espacios, sin guiones
+  nombreCorto: "Taller Alfaro",
+  url: "https://talleralfaro.com",
+  telefono: "+503 79117006", 
+  whatsapp: "50379117006", 
+  email: "talleralfarokm12@gmail.com",
   direccion: {
-    calle: "Troncal del norte", // ⚠️ COMPLETAR
-    ciudad: "San Salvador",
+    calle: "Troncal del norte", 
+    ciudad: "Apopa", 
     pais: "SV",
   },
-  horario: "Lunes a sábado, 8:00 a.m. - 5:00 p.m.", // ⚠️ COMPLETAR
-  horarioCorto: "Mo-Sa 08:00-17:00", // formato schema.org para JSON-LD
+  horario: [
+    {
+      dias: "Lunes a sábado",
+      desde: "8:00 AM",
+      hasta: "5:30 PM",
+      schema: "Mo-Sa 08:00-17:30",
+    },
+    {
+      dias: "Domingos",
+      desde: "8:00 AM",
+      hasta: "12:00 PM",
+      schema: "Su 08:00-12:00",
+    },
+  ],
+  horarioTexto: "Lunes a sábado de 8:00 AM a 5:30 PM · Domingos de 8:00 AM a 12:00 PM",
+  mapa: "https://share.google/sLIRlmY7CiqDVsTi0",
   redes: {
-    facebook: "", // ⚠️ COMPLETAR
-    instagram: "", // ⚠️ COMPLETAR
-    tiktok: "", // ⚠️ COMPLETAR
+    tiktok: "https://www.tiktok.com/@talleralfarokm12",
+    facebook: "", // PENDIENTE: si existe
+    instagram: "", // PENDIENTE: si existe
   },
-  areaServicio: "San Salvador",
+  areaServicio: "Apopa y área metropolitana de San Salvador", 
   precioRango: "$$",
 } as const;
 
-/**
- * Tipo derivado del objeto negocio.
- * Útil para tipar componentes que reciben datos del negocio.
- */
 export type Negocio = typeof negocio;

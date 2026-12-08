@@ -20,11 +20,11 @@ export default function HomePage() {
             {negocio.nombre}
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-brand-50 sm:text-xl">
-            Taller mecánico y lubricentro en {negocio.direccion.ciudad}.
+            Taller mecánico y lubricentro en {negocio.areaServicio}.
             Cambio de aceite, escape, enderezado y pintura, y carwash.
           </p>
           <p className="mt-2 text-brand-100">
-            {negocio.horario}
+            {negocio.horarioTexto}
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -87,7 +87,7 @@ export default function HomePage() {
           <p className="mt-2 text-muted">
             {negocio.direccion.calle}, {negocio.direccion.ciudad}
           </p>
-          <p className="mt-1 text-muted">{negocio.horario}</p>
+          <p className="mt-1 text-muted">{negocio.horarioTexto}</p>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <a
