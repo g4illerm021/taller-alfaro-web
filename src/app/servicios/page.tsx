@@ -5,6 +5,7 @@ import { servicios } from "@/data/servicios";
 import { negocio } from "@/data/negocio";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 
 export const metadata: Metadata = {
     title: "Servicios",
@@ -26,61 +27,84 @@ export default function ServiciosPage() {
     )}`;
 
     return (
-        <Container className="py-12 sm:py-16">
-            <div className="max-w-3xl">
-                <h1 className="text-3xl font-bold sm:text-4xl">Nuestros servicios</h1>
-                <p className="mt-3 text-lg text-muted">
-                    Cuatro áreas para cuidar tu vehículo en un solo lugar, en{" "}
-                    {negocio.direccion.ciudad}.
-                </p>
-            </div>
+        <main>
+            {/* Hero de Servicios */}
+            <section className="relative overflow-hidden bg-ink py-20 text-white sm:py-28">
+                <div className="absolute inset-0 opacity-10">
+                    <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,#facc15_25%,#facc15_50%,transparent_50%,transparent_75%,#facc15_75%)] bg-[length:40px_40px]" />
+                </div>
+                <Container className="relative text-center">
+                    <AnimateOnScroll>
+                        <h1 className="font-display text-4xl font-extrabold sm:text-5xl">
+                            Nuestros <span className="text-brand-400">Servicios</span>
+                        </h1>
+                        <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-300">
+                            Cuatro áreas para cuidar tu vehículo en un solo lugar, en {negocio.direccion.ciudad}.
+                        </p>
+                    </AnimateOnScroll>
+                </Container>
+            </section>
 
-            <div className="mt-10 grid gap-6 sm:grid-cols-2">
-                {servicios.map((s) => {
-                    const Icono = iconos[s.icono as keyof typeof iconos] ?? Wrench;
-                    return (
-                        <article
-                            key={s.slug}
-                            className="flex flex-col rounded-xl border border-slate-200 p-6 transition-shadow hover:shadow-lg"
+            {/* Tarjetas de servicios */}
+            <section className="bg-surface py-20 sm:py-28">
+                <Container>
+                    <div className="grid gap-6 sm:grid-cols-2">
+                        {servicios.map((s, i) => {
+                            const Icono = iconos[s.icono as keyof typeof iconos] ?? Wrench;
+                            return (
+                                <AnimateOnScroll key={s.slug} delay={i * 0.1}>
+                                    <Link
+                                        href={`/servicios/${s.slug}/`}
+                                        className="group block h-full rounded-2xl bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                                    >
+                                        <div className="flex items-start justify-between">
+                                            <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-brand-100 text-brand-600 transition-colors group-hover:bg-brand-400 group-hover:text-ink">
+                                                <Icono className="h-7 w-7" />
+                                            </span>
+                                            <ArrowRight className="h-5 w-5 text-muted transition-transform group-hover:translate-x-1 group-hover:text-brand-500" />
+                                        </div>
+                                        <h2 className="mt-6 font-display text-xl font-bold">
+                                            {s.nombre}
+                                        </h2>
+                                        <p className="mt-2 text-muted">{s.descripcion}</p>
+                                        {s.notaPrecio && (
+                                            <p className="mt-4 inline-block rounded-lg bg-brand-50 px-3 py-1 text-sm font-semibold text-brand-700">
+                                                {s.notaPrecio}
+                                            </p>
+                                        )}
+                                    </Link>
+                                </AnimateOnScroll>
+                            );
+                        })}
+                    </div>
+                </Container>
+            </section>
+
+            {/* CTA final */}
+            <section className="relative overflow-hidden bg-brand-400 py-20">
+                <div className="absolute inset-0 opacity-20">
+                    <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,#0a0a0a_25%,#0a0a0a_50%,transparent_50%,transparent_75%,#0a0a0a_75%)] bg-[length:40px_40px]" />
+                </div>
+                <Container className="relative text-center">
+                    <AnimateOnScroll>
+                        <h2 className="font-display text-3xl font-extrabold text-ink">
+                            ¿No sabes cuál necesitas?
+                        </h2>
+                        <p className="mx-auto mt-2 max-w-xl text-ink/80">
+                            Escríbenos por WhatsApp y te asesoramos sin compromiso.
+                        </p>
+                        <Button
+                            href={whatsappUrl}
+                            externo
+                            variante="secondary"
+                            tamano="lg"
+                            className="mt-6 !bg-ink !text-white !border-ink hover:!bg-white hover:!text-ink"
                         >
-                            <div className="flex items-center gap-3">
-                                <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-brand-100 text-brand-700">
-                                    <Icono className="h-6 w-6" />
-                                </span>
-                                <h2 className="text-xl font-semibold">{s.nombre}</h2>
-                            </div>
-                            <p className="mt-4 flex-1 text-muted">{s.descripcion}</p>
-                            {s.notaPrecio && (
-                                <p className="mt-3 text-sm font-medium text-brand-700">
-                                    {s.notaPrecio}
-                                </p>
-                            )}
-                            <Link
-                                href={`/servicios/${s.slug}/`}
-                                className="mt-5 inline-flex items-center gap-2 font-semibold text-brand-600 hover:text-brand-700"
-                            >
-                                Ver detalle <ArrowRight className="h-4 w-4" />
-                            </Link>
-                        </article>
-                    );
-                })}
-            </div>
-
-            <div className="mt-12 rounded-xl bg-ink p-8 text-center text-white">
-                <h2 className="text-2xl font-bold">¿No sabes cuál necesitas?</h2>
-                <p className="mt-2 text-slate-300">
-                    Escríbenos por WhatsApp y te asesoramos sin compromiso.
-                </p>
-                <Button
-                    href={whatsappUrl}
-                    externo
-                    variante="whatsapp"
-                    tamano="lg"
-                    className="mt-6"
-                >
-                    Cotiza por WhatsApp
-                </Button>
-            </div>
-        </Container>
+                            Cotiza por WhatsApp
+                        </Button>
+                    </AnimateOnScroll>
+                </Container>
+            </section>
+        </main>
     );
 }

@@ -7,12 +7,12 @@ export const negocio = {
   nombre: "Taller y Lubricentro Alfaro",
   nombreCorto: "Taller Alfaro",
   url: "https://talleralfaro.com",
-  telefono: "+503 79117006", 
-  whatsapp: "50379117006", 
+  telefono: "+503 79117006",
+  whatsapp: "50379117006",
   email: "talleralfarokm12@gmail.com",
   direccion: {
-    calle: "Troncal del norte", 
-    ciudad: "Apopa", 
+    calle: "C.T.N. KM 12 1/2 NO. 5",
+    ciudad: "Apopa 1116",
     pais: "SV",
   },
   horario: [
@@ -36,7 +36,7 @@ export const negocio = {
     facebook: "", // PENDIENTE: si existe
     instagram: "", // PENDIENTE: si existe
   },
-  areaServicio: "Apopa y área metropolitana de San Salvador", 
+  areaServicio: "Apopa y área metropolitana de San Salvador",
   precioRango: "$$",
 } as const;
 
