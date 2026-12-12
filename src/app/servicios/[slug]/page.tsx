@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Check, ArrowRight, ChevronRight, MessageCircle, Phone } from "lucide-react";
-import { servicios, getServicio } from "@/data/servicios";
+import { Check, ArrowRight, ChevronRight } from "lucide-react";
+import {
+    servicios,
+    getServicio,
+    preciosCarwash,
+    politicaAceite,
+} from "@/data/servicios";
 import { negocio } from "@/data/negocio";
 import { Container } from "@/components/ui/Container";
-import { Button } from "@/components/ui/Button";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
+import { CtaBanner } from "@/components/sections/CtaBanner";
 
 export function generateStaticParams() {
     return servicios.map((s) => ({ slug: s.slug }));
@@ -32,6 +37,12 @@ export async function generateMetadata({
             title: servicio.metaTitle,
             description: servicio.metaDescription,
             url: `/servicios/${slug}/`,
+            images: [
+                {
+                    url: servicio.imagen,
+                    alt: servicio.imagenAlt,
+                },
+            ],
         },
     };
 }
@@ -48,10 +59,6 @@ export default async function ServicioPage({
         notFound();
     }
 
-    const whatsappUrl = `https://wa.me/${negocio.whatsapp}?text=${encodeURIComponent(
-        `Hola, quiero cotizar ${servicio.nombre} en Taller Alfaro`
-    )}`;
-
     const jsonLd = {
         "@context": "https://schema.org",
         "@graph": [
@@ -59,6 +66,7 @@ export default async function ServicioPage({
                 "@type": "Service",
                 name: servicio.nombre,
                 description: servicio.descripcion,
+                image: `${negocio.url}${servicio.imagen}`,
                 provider: {
                     "@type": "AutoRepair",
                     name: negocio.nombre,
@@ -71,98 +79,189 @@ export default async function ServicioPage({
                 "@type": "BreadcrumbList",
                 itemListElement: [
                     { "@type": "ListItem", position: 1, name: "Inicio", item: negocio.url },
-                    { "@type": "ListItem", position: 2, name: "Servicios", item: `${negocio.url}/servicios/` },
-                    { "@type": "ListItem", position: 3, name: servicio.nombre, item: `${negocio.url}/servicios/${slug}/` },
+                    {
+                        "@type": "ListItem",
+                        position: 2,
+                        name: "Servicios",
+                        item: `${negocio.url}/servicios/`,
+                    },
+                    {
+                        "@type": "ListItem",
+                        position: 3,
+                        name: servicio.nombre,
+                        item: `${negocio.url}/servicios/${slug}/`,
+                    },
                 ],
             },
         ],
     };
 
     return (
-        <main>
+        <>
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
 
-            {/* Hero */}
-            <section className="relative overflow-hidden bg-ink py-20 text-white sm:py-24">
-                <div className="absolute inset-0 opacity-10">
-                    <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,#facc15_25%,#facc15_50%,transparent_50%,transparent_75%,#facc15_75%)] bg-[length:40px_40px]" />
+            {/* Hero del servicio con imagen */}
+            <section className="relative overflow-hidden bg-ink py-16 text-white sm:py-24">
+                <div
+                    className="pointer-events-none absolute inset-0"
+                    aria-hidden="true"
+                >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                        src={servicio.imagen}
+                        alt=""
+                        className="h-full w-full scale-105 object-cover opacity-25 blur-sm"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-b from-ink/85 via-ink/80 to-ink/95" />
                 </div>
                 <Container className="relative">
-                    {/* Breadcrumbs */}
-                    <nav aria-label="Migas de pan" className="flex flex-wrap items-center gap-1 text-sm text-slate-400">
-                        <Link href="/" className="hover:text-brand-400 transition-colors">Inicio</Link>
+                    <nav
+                        aria-label="Migas de pan"
+                        className="flex flex-wrap items-center gap-1 text-sm text-slate-400"
+                    >
+                        <Link href="/" className="transition-colors hover:text-brand-400">
+                            Inicio
+                        </Link>
                         <ChevronRight className="h-4 w-4" />
-                        <Link href="/servicios/" className="hover:text-brand-400 transition-colors">Servicios</Link>
+                        <Link
+                            href="/servicios/"
+                            className="transition-colors hover:text-brand-400"
+                        >
+                            Servicios
+                        </Link>
                         <ChevronRight className="h-4 w-4" />
                         <span className="text-white">{servicio.nombreCorto}</span>
                     </nav>
 
-                    <AnimateOnScroll>
-                        <h1 className="mt-6 font-display text-4xl font-extrabold sm:text-5xl">
-                            {servicio.nombre}
-                        </h1>
-                        <p className="mt-4 max-w-2xl text-lg text-slate-300">
-                            {servicio.descripcion}
-                        </p>
-                        {servicio.notaPrecio && (
-                            <p className="mt-6 inline-block rounded-lg bg-brand-400/20 px-4 py-2 font-semibold text-brand-300 backdrop-blur border border-brand-400/30">
-                                {servicio.notaPrecio}
+                    <div className="mt-8 grid items-center gap-10 lg:grid-cols-12">
+                        <div className="lg:col-span-7">
+                            <h1 className="font-display text-4xl font-extrabold sm:text-5xl">
+                                {servicio.nombre}
+                            </h1>
+                            <p className="mt-4 max-w-2xl text-lg text-slate-300">
+                                {servicio.descripcion}
                             </p>
-                        )}
-                    </AnimateOnScroll>
+                            {servicio.notaPrecio && (
+                                <p className="mt-6 inline-block rounded-lg border border-brand-400/30 bg-brand-400/20 px-4 py-2 font-semibold text-brand-300 backdrop-blur">
+                                    {servicio.notaPrecio}
+                                </p>
+                            )}
+                        </div>
+
+                        <div className="lg:col-span-5">
+                            <div className="overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                    src={servicio.imagen}
+                                    alt={servicio.imagenAlt}
+                                    className="aspect-[4/3] w-full object-cover"
+                                />
+                            </div>
+                        </div>
+                    </div>
                 </Container>
             </section>
 
             {/* Qué incluye */}
             <section className="bg-surface py-20">
                 <Container>
-                    <div className="mx-auto max-w-4xl">
-                        <AnimateOnScroll>
-                            <h2 className="font-display text-2xl font-bold">¿Qué incluye este servicio?</h2>
-                        </AnimateOnScroll>
-                        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-                            {servicio.incluye.map((item, i) => (
-                                <AnimateOnScroll key={item} delay={i * 0.1}>
-                                    <li className="flex h-full items-start gap-3 rounded-xl bg-white p-5 shadow-sm">
-                                        <Check className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand-500" />
-                                        <span className="text-ink">{item}</span>
-                                    </li>
-                                </AnimateOnScroll>
-                            ))}
-                        </ul>
+                    <div className="mx-auto max-w-4xl space-y-12">
+                        <div>
+                            <AnimateOnScroll>
+                                <h2 className="font-display text-2xl font-bold">
+                                    ¿Qué incluye este servicio?
+                                </h2>
+                            </AnimateOnScroll>
+                            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+                                {servicio.incluye.map((item, i) => (
+                                    <AnimateOnScroll key={item} delay={i * 0.08}>
+                                        <li className="flex h-full items-start gap-3 rounded-xl bg-white p-5 shadow-sm">
+                                            <Check className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand-500" />
+                                            <span className="text-ink">{item}</span>
+                                        </li>
+                                    </AnimateOnScroll>
+                                ))}
+                            </ul>
+                        </div>
+
+                        {/* Tarifa detallada para Carwash */}
+                        {slug === "carwash" && (
+                            <AnimateOnScroll>
+                                <div className="rounded-2xl bg-white p-6 shadow-sm sm:p-8">
+                                    <h2 className="font-display text-2xl font-bold text-ink">
+                                        Tarifas de lavado y aspirado
+                                    </h2>
+                                    <p className="mt-1 text-sm text-muted">
+                                        Precios fijos según el tipo de vehículo.
+                                    </p>
+                                    <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                                        {preciosCarwash.map((item) => (
+                                            <div
+                                                key={item.vehiculo}
+                                                className="flex items-center justify-between rounded-xl border border-slate-200 bg-surface px-5 py-4"
+                                            >
+                                                <span className="font-semibold text-ink">
+                                                    {item.vehiculo}
+                                                </span>
+                                                <span className="font-display text-xl font-extrabold text-brand-700">
+                                                    ${item.precio.toFixed(2)}
+                                                </span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </AnimateOnScroll>
+                        )}
+
+                        {/* Política detallada para Cambio de aceite */}
+                        {slug === "cambio-de-aceite" && (
+                            <AnimateOnScroll>
+                                <div className="rounded-2xl bg-white p-6 shadow-sm sm:p-8">
+                                    <h2 className="font-display text-2xl font-bold text-ink">
+                                        Opciones de mano de obra
+                                    </h2>
+                                    <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                                        <div className="rounded-xl border-2 border-brand-400 bg-brand-50 p-5">
+                                            <span className="text-xs font-bold uppercase tracking-wider text-brand-800">
+                                                Recomendado
+                                            </span>
+                                            <p className="mt-1 font-display text-3xl font-extrabold text-ink">
+                                                ${politicaAceite.manoDeObraSiCompraAceiteEnElLocal} mano
+                                                de obra
+                                            </p>
+                                            <p className="mt-2 text-sm text-ink/80">
+                                                Comprando el aceite directamente en nuestro lubricentro.
+                                            </p>
+                                        </div>
+                                        <div className="rounded-xl border border-slate-200 bg-surface p-5">
+                                            <span className="text-xs font-bold uppercase tracking-wider text-muted">
+                                                Aceite propio
+                                            </span>
+                                            <p className="mt-1 font-display text-3xl font-extrabold text-ink">
+                                                ${politicaAceite.manoDeObraSiTraeSuAceite} mano de obra
+                                            </p>
+                                            <p className="mt-2 text-sm text-muted">
+                                                Si ya cuentas con tu propio aceite y filtro para el
+                                                cambio.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </AnimateOnScroll>
+                        )}
                     </div>
                 </Container>
             </section>
 
-            {/* CTA */}
-            <section className="relative overflow-hidden bg-brand-400 py-20">
-                <div className="absolute inset-0 opacity-20">
-                    <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,#0a0a0a_25%,#0a0a0a_50%,transparent_50%,transparent_75%,#0a0a0a_75%)] bg-[length:40px_40px]" />
-                </div>
-                <Container className="relative text-center">
-                    <AnimateOnScroll>
-                        <h2 className="font-display text-3xl font-extrabold text-ink">
-                            ¿Te interesa este servicio?
-                        </h2>
-                        <p className="mx-auto mt-2 max-w-xl text-ink/80">
-                            Escríbenos por WhatsApp y te cotizamos sin compromiso.
-                        </p>
-                        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-                            <Button href={whatsappUrl} externo variante="secondary" tamano="lg" className="!bg-ink !text-white !border-ink hover:!bg-white hover:!text-ink">
-                                <MessageCircle className="h-5 w-5" />
-                                Cotiza por WhatsApp
-                            </Button>
-                            <Button href={`tel:${negocio.telefono.replace(/\s/g, "")}`} externo variante="secondary" tamano="lg" className="!border-ink !text-ink hover:!bg-ink hover:!text-white">
-                                <Phone className="h-5 w-5" />
-                                Llamar {negocio.telefono}
-                            </Button>
-                        </div>
-                    </AnimateOnScroll>
-                </Container>
-            </section>
+            <CtaBanner
+                titulo="¿Te interesa este servicio?"
+                subtitulo="Escríbenos por WhatsApp y te cotizamos sin compromiso."
+                mensajeWhatsapp={`Hola, quiero cotizar ${servicio.nombre} en Taller Alfaro`}
+                compacto
+            />
 
             {/* Otros servicios */}
             <section className="py-20">
@@ -178,7 +277,9 @@ export default async function ServicioPage({
                                         href={`/servicios/${s.slug}/`}
                                         className="group flex items-center justify-between rounded-xl border border-slate-200 bg-white p-5 transition-all hover:border-brand-500 hover:shadow-md"
                                     >
-                                        <span className="font-semibold text-ink group-hover:text-brand-600">{s.nombreCorto}</span>
+                                        <span className="font-semibold text-ink group-hover:text-brand-600">
+                                            {s.nombreCorto}
+                                        </span>
                                         <ArrowRight className="h-4 w-4 text-brand-500 transition-transform group-hover:translate-x-1" />
                                     </Link>
                                 ))}
@@ -186,6 +287,6 @@ export default async function ServicioPage({
                     </div>
                 </Container>
             </section>
-        </main>
+        </>
     );
 }

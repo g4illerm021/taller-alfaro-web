@@ -2,7 +2,9 @@ import Link from "next/link";
 import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
 import { negocio } from "@/data/negocio";
 import { servicios } from "@/data/servicios";
+import { getMailUrl, getTelUrl, getWhatsappUrl } from "@/lib/contacto";
 import { Container } from "@/components/ui/Container";
+import { Logo } from "@/components/ui/Logo";
 
 const enlacesRapidos = [
     { href: "/servicios/", label: "Servicios" },
@@ -14,25 +16,18 @@ const enlacesRapidos = [
 
 export function Footer() {
     const anio = new Date().getFullYear();
-    const whatsappUrl = `https://wa.me/${negocio.whatsapp}?text=${encodeURIComponent(
-        "Hola, quiero cotizar un servicio en Taller Alfaro"
-    )}`;
-    const telUrl = `tel:${negocio.telefono.replace(/\s/g, "")}`;
-    const mailUrl = `mailto:${negocio.email}`;
+    const whatsappUrl = getWhatsappUrl();
+    const telUrl = getTelUrl();
+    const mailUrl = getMailUrl();
 
     return (
-        <footer className="mt-16 border-t border-slate-200 bg-ink text-slate-300">
+        <footer className="border-t border-slate-800 bg-ink text-slate-300">
             <Container className="py-12">
                 <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
                     {/* Columna 1: Marca */}
                     <div>
-                        <Link href="/" className="flex items-center gap-2">
-                            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-500 text-lg font-bold text-ink">
-                                A
-                            </span>
-                            <span className="text-lg font-bold text-white">
-                                {negocio.nombreCorto}
-                            </span>
+                        <Link href="/" aria-label="Ir al inicio de Taller Alfaro">
+                            <Logo variante="oscuro" />
                         </Link>
                         <p className="mt-4 text-sm leading-relaxed">
                             Taller mecánico y lubricentro en {negocio.direccion.ciudad}.

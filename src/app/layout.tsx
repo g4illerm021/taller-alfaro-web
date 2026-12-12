@@ -44,12 +44,21 @@ export const metadata: Metadata = {
     title: `${negocio.nombre} | Taller mecánico en Apopa`,
     description:
       "Cambio de aceite, escape, enderezado y pintura, y carwash en Apopa. Cotiza por WhatsApp.",
+    images: [
+      {
+        url: "/og-default.jpg",
+        width: 1200,
+        height: 675,
+        alt: `${negocio.nombre} en Apopa`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${negocio.nombre} | Taller mecánico en Apopa`,
     description:
       "Cambio de aceite, escape, enderezado y pintura, y carwash en Apopa.",
+    images: ["/og-default.jpg"],
   },
   robots: {
     index: true,

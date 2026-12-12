@@ -1,0 +1,9 @@
+<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="40" rx="10" fill="#dc2626" />
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M20 9.5L29.8 30H25.2L23.6 25.8H16.4L14.8 30H10.2L20 9.5ZM20 16.2L17.6 22.2H22.4L20 16.2Z"
+    fill="#ffffff"
+  />
+</svg>

@@ -18,11 +18,11 @@ type Props = {
 
 const clasesVariante: Record<Variante, string> = {
     primary:
-        "bg-brand-500 text-ink hover:bg-brand-600 focus-visible:outline-brand-700 font-semibold",
+        "bg-brand-600 text-white hover:bg-brand-700 focus-visible:outline-brand-800 font-semibold shadow-sm",
     secondary:
         "border-2 border-ink text-ink hover:bg-ink hover:text-white font-semibold",
     whatsapp:
-        "bg-green-600 text-white hover:bg-green-700 focus-visible:outline-green-800 font-semibold",
+        "bg-green-600 text-white hover:bg-green-700 focus-visible:outline-green-800 font-semibold shadow-sm",
     ghost: "text-ink hover:bg-slate-100 font-medium",
 };
 

@@ -11,6 +11,8 @@ export type Servicio = {
   metaTitle: string;
   metaDescription: string;
   icono: string;
+  imagen: string;
+  imagenAlt: string;
   incluye: string[];
   precioFijo: boolean;
   notaPrecio?: string;
@@ -23,10 +25,12 @@ export const servicios: Servicio[] = [
     nombreCorto: "Aceite",
     descripcion:
       "Cambio de aceite con mano de obra gratis si compras el aceite en nuestro local. Si traes tu propio aceite, la mano de obra cuesta $10.",
-    metaTitle: "Cambio de aceite en San Salvador | Taller Alfaro",
+    metaTitle: "Cambio de aceite en Apopa, San Salvador | Taller Alfaro",
     metaDescription:
-      "Cambio de aceite en San Salvador. Mano de obra gratis si compras el aceite aquí. Si traes tu aceite, $10 de mano de obra. Cotiza por WhatsApp.",
+      "Cambio de aceite en Apopa, San Salvador. Mano de obra gratis si compras el aceite aquí. Si traes tu aceite, $10 de mano de obra. Cotiza por WhatsApp.",
     icono: "Droplet",
+    imagen: "/images/servicios/cambio-de-aceite.jpg",
+    imagenAlt: "Cambio de aceite y filtro de motor en lubricentro",
     incluye: [
       "Mano de obra gratis si compras el aceite en el local",
       "Mano de obra de $10 si traes tu propio aceite",
@@ -41,10 +45,12 @@ export const servicios: Servicio[] = [
     nombreCorto: "Escape y radiador",
     descripcion:
       "Reparación de escapes y radiadores. El precio depende del daño, del tamaño del tubo necesario y del estado del radiador.",
-    metaTitle: "Reparación de escape y radiador en San Salvador | Taller Alfaro",
+    metaTitle: "Reparación de escape y radiador en Apopa, San Salvador | Taller Alfaro",
     metaDescription:
-      "Reparación de escape y radiador en San Salvador. Cotizamos según el daño. Escríbenos por WhatsApp en Taller y Lubricentro Alfaro.",
+      "Reparación de escape y radiador en Apopa, San Salvador. Cotizamos según el daño. Escríbenos por WhatsApp en Taller y Lubricentro Alfaro.",
     icono: "Wrench",
+    imagen: "/images/servicios/reparacion-de-escape.jpg",
+    imagenAlt: "Mecánico inspeccionando y reparando escape y radiador de vehículo",
     incluye: [
       "Diagnóstico del escape o radiador",
       "Reparación según el daño",
@@ -59,14 +65,16 @@ export const servicios: Servicio[] = [
     nombre: "Enderezado y pintura",
     nombreCorto: "Enderezado y pintura",
     descripcion:
-      "Atendemos por orden de llegada y trabajamos tu vehículo con dos personas a la vez. El precio depende del golpe y de la cantidad de pintura.",
-    metaTitle: "Enderezado y pintura en San Salvador | Taller Alfaro",
+      "Atendemos por orden de llegada con acabado profesional. El precio depende del golpe y de la cantidad de pintura.",
+    metaTitle: "Enderezado y pintura en Apopa, San Salvador | Taller Alfaro",
     metaDescription:
-      "Enderezado y pintura en San Salvador. Trabajamos por orden de llegada con dos personas a la vez. Cotiza por WhatsApp en Taller Alfaro.",
+      "Enderezado y pintura en Apopa, San Salvador. Atendemos por orden de llegada. Cotiza por WhatsApp en Taller y Lubricentro Alfaro.",
     icono: "Paintbrush",
+    imagen: "/images/servicios/enderezado-y-pintura.jpg",
+    imagenAlt: "Aplicación de pintura automotriz profesional en taller",
     incluye: [
       "Atención por orden de llegada",
-      "Dos trabajadores por vehículo",
+      "Evaluación detallada del golpe y acabado",
       "Enderezado y pintura según el daño",
       "Cotización por WhatsApp",
     ],
@@ -79,10 +87,12 @@ export const servicios: Servicio[] = [
     nombreCorto: "Carwash",
     descripcion:
       "Lavado y aspirado para todo tipo de vehículo: sedán, camioneta, pick up, microbús y motocicleta. Desde $3.50.",
-    metaTitle: "Carwash en San Salvador | Taller Alfaro",
+    metaTitle: "Carwash en Apopa, San Salvador | Taller Alfaro",
     metaDescription:
-      "Carwash en San Salvador. Lavado y aspirado desde $3.50. Sedán $4, camioneta $6, pick up $7, microbús $5, motocicleta $3.50.",
+      "Carwash en Apopa, San Salvador. Lavado y aspirado desde $3.50. Sedán $4, camioneta $6, pick up $7, microbús $5, motocicleta $3.50.",
     icono: "Sparkles",
+    imagen: "/images/servicios/carwash.jpg",
+    imagenAlt: "Lavado de vehículo con espuma y agua a presión en área de carwash",
     incluye: [
       "Lavado exterior",
       "Aspirado interior",
